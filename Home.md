@@ -45,3 +45,7 @@ You provide Kubernetes with a cluster of nodes that it can use to run containeri
 ## What Kubernetes is not
 Kubernetes is not a traditional, all-inclusive PaaS (Platform as a Service) system. Since Kubernetes operates at the container level rather than at the hardware level, it provides some generally applicable features common to PaaS offerings, such as deployment, scaling, load balancing, and lets users integrate their logging, monitoring, and alerting solutions. However, Kubernetes is not monolithic, and these default solutions are optional and pluggable.
 Kubernetes provides the building blocks for building developer platforms, but preserves user choice and flexibility where it is important
+
+# Kubernetes architecture
+![image](https://user-images.githubusercontent.com/106849943/172411266-8aa0a655-a644-47e0-b2f6-62ac9a0c6593.png)
+
