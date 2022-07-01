@@ -49,3 +49,88 @@ Kubernetes provides the building blocks for building developer platforms, but pr
 # Kubernetes architecture
 ![image](https://user-images.githubusercontent.com/106849943/172411266-8aa0a655-a644-47e0-b2f6-62ac9a0c6593.png)
 
+# Need to know to get started 
+
+Kubectl: CLI tool for Kubernetes
+   
+![image](https://user-images.githubusercontent.com/106849943/176878308-07eef114-82f7-48f1-b591-b882d924d26f.png)
+
+###Master Node:
+* The main machine that controls the nodes Main entrypoint for all administrative tasks.
+* It handles the orchestration of the worker nodes
+   
+![image](https://user-images.githubusercontent.com/106849943/176878418-5c728bea-d2e5-4001-a8d4-efebd880ae85.png)
+
+###Worker Node:
+* It is a worker machine in Kubernetes (used to be known as minion)
+* This machine performs the requested tasks. Each Node is controlled by the Master Node
+* Runs containers inside pods
+* This is where the Docker engine runs and takes care of downloading images and starting containers
+  
+![image](https://user-images.githubusercontent.com/106849943/176878702-14769b23-d6ce-4b2b-b5ce-7dd3f7aa35fb.png)
+
+
+###Kubelet:
+
+* Primary node agent
+* Ensures that containers are running and healthy
+   
+![image](https://user-images.githubusercontent.com/106849943/176878976-7ba0d5bf-e4b9-4734-9d6b-158ae0c73de9.png)
+
+Kubernetes does not schedule containers directly, but Pods which describes how to run one or multiple containers simultaneously.
+
+####Kubernetes Pod:
+* A Pod can host multiple containers and storage volumes
+* Pods are instances of Deployments (see Deployment)
+* One Deployment can have multiple pods
+* With Horizontal Pod Autoscaling, Pods of a Deployment can be automatically started and halted based on CPU usage
+* Containers within the same pod have access to shared volumes
+* Each Pod has its unique IP Address within the cluster
+* Pods are up and running until someone (or a controller) destroys them
+* Any data saved inside the Pod will disappear without a persistent storage
+
+  
+![image](https://user-images.githubusercontent.com/106849943/176879432-e4903a86-85f2-4da0-8be4-69b874967b2a.png)
+
+###Deployment:
+* A deployment is a blueprint for the Pods to be create (see Pod)
+* Handles update of its respective Pods.
+* A deployment will create a Pod by it’s spec from the template.
+* Their target is to keep the Pods running and update them (with rolling-update) in a more controlled way.
+* Pod(s) resource usage can be specified in the deployment.
+* Deployment can scale up replicas of Pods.
+  
+![image](https://user-images.githubusercontent.com/106849943/176879566-8cce8335-7a32-4388-986a-7974c039bc1f.png)
+
+
+![image](https://user-images.githubusercontent.com/106849943/176879624-94ae42f5-4089-4f34-80df-d7a3b0cfbcbf.png)
+
+
+###Secret:
+* A Secret is an object, where we can store sensitive informations like usernames and passwords.
+* In the secret files, values are base64 encoded.
+* To use a secret, we need to refer to the secret in our Pod.
+* Or we can put it inside a volume and mount that to the container.
+
+###Service:
+* A service is responsible for making our Pods discoverable inside the network or exposing them to the internet
+* A Service identifies Pods by its LabelSelector
+
+There are 3 types of services:
+
+ClusterIP:
+– The deployment is only visible inside the cluster
+– The deployment gets an internal ClusterIP assigned to it
+– Traffic is load balanced between the Pods of the deployment
+
+Node Port:
+– The deployment is visible inside the cluster
+– The deployment is bound to a port of the Master Node
+– Each Node will proxy that port to your Service
+– The service is available at http(s)://<Public IP of the Cluster>:<NodePort>/
+– Traffic is load balanced between the Pods of the deployment
+
+Load Balancer:
+– The deployment gets a Public IP address assigned
+– The service is available at http(s)://<Public IP of the Cluster>:<80||42>/
+– Traffic is load balanced between the Pods of the deployment
