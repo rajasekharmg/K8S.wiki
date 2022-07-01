@@ -49,19 +49,19 @@ Kubernetes provides the building blocks for building developer platforms, but pr
 # Kubernetes architecture
 ![image](https://user-images.githubusercontent.com/106849943/172411266-8aa0a655-a644-47e0-b2f6-62ac9a0c6593.png)
 
-# Need to know to get started 
+## Need to know to get started 
 
-Kubectl: CLI tool for Kubernetes
+### Kubectl: CLI tool for Kubernetes
    
 ![image](https://user-images.githubusercontent.com/106849943/176878308-07eef114-82f7-48f1-b591-b882d924d26f.png)
 
-###Master Node:
+### Master Node:
 * The main machine that controls the nodes Main entrypoint for all administrative tasks.
 * It handles the orchestration of the worker nodes
    
 ![image](https://user-images.githubusercontent.com/106849943/176878418-5c728bea-d2e5-4001-a8d4-efebd880ae85.png)
 
-###Worker Node:
+### Worker Node:
 * It is a worker machine in Kubernetes (used to be known as minion)
 * This machine performs the requested tasks. Each Node is controlled by the Master Node
 * Runs containers inside pods
@@ -70,7 +70,7 @@ Kubectl: CLI tool for Kubernetes
 ![image](https://user-images.githubusercontent.com/106849943/176878702-14769b23-d6ce-4b2b-b5ce-7dd3f7aa35fb.png)
 
 
-###Kubelet:
+### Kubelet:
 
 * Primary node agent
 * Ensures that containers are running and healthy
@@ -79,7 +79,7 @@ Kubectl: CLI tool for Kubernetes
 
 Kubernetes does not schedule containers directly, but Pods which describes how to run one or multiple containers simultaneously.
 
-####Kubernetes Pod:
+### Kubernetes Pod:
 * A Pod can host multiple containers and storage volumes
 * Pods are instances of Deployments (see Deployment)
 * One Deployment can have multiple pods
@@ -92,7 +92,7 @@ Kubernetes does not schedule containers directly, but Pods which describes how t
   
 ![image](https://user-images.githubusercontent.com/106849943/176879432-e4903a86-85f2-4da0-8be4-69b874967b2a.png)
 
-###Deployment:
+### Deployment:
 * A deployment is a blueprint for the Pods to be create (see Pod)
 * Handles update of its respective Pods.
 * A deployment will create a Pod by it’s spec from the template.
@@ -106,31 +106,31 @@ Kubernetes does not schedule containers directly, but Pods which describes how t
 ![image](https://user-images.githubusercontent.com/106849943/176879624-94ae42f5-4089-4f34-80df-d7a3b0cfbcbf.png)
 
 
-###Secret:
+### Secret:
 * A Secret is an object, where we can store sensitive informations like usernames and passwords.
 * In the secret files, values are base64 encoded.
 * To use a secret, we need to refer to the secret in our Pod.
 * Or we can put it inside a volume and mount that to the container.
 
-###Service:
+### Service:
 * A service is responsible for making our Pods discoverable inside the network or exposing them to the internet
 * A Service identifies Pods by its LabelSelector
 
 There are 3 types of services:
 
 ClusterIP:
-– The deployment is only visible inside the cluster
-– The deployment gets an internal ClusterIP assigned to it
-– Traffic is load balanced between the Pods of the deployment
+* The deployment is only visible inside the cluster
+* The deployment gets an internal ClusterIP assigned to it
+* Traffic is load balanced between the Pods of the deployment
 
 Node Port:
-– The deployment is visible inside the cluster
-– The deployment is bound to a port of the Master Node
-– Each Node will proxy that port to your Service
-– The service is available at http(s)://<Public IP of the Cluster>:<NodePort>/
-– Traffic is load balanced between the Pods of the deployment
+* The deployment is visible inside the cluster
+* The deployment is bound to a port of the Master Node
+* Each Node will proxy that port to your Service
+* The service is available at http(s)://<Public IP of the Cluster>:<NodePort>/
+* Traffic is load balanced between the Pods of the deployment
 
 Load Balancer:
-– The deployment gets a Public IP address assigned
-– The service is available at http(s)://<Public IP of the Cluster>:<80||42>/
-– Traffic is load balanced between the Pods of the deployment
+* The deployment gets a Public IP address assigned
+* The service is available at http(s)://<Public IP of the Cluster>:<80||42>/
+* Traffic is load balanced between the Pods of the deployment
