@@ -132,5 +132,5 @@ Node Port:
 
 Load Balancer:
 * The deployment gets a Public IP address assigned
-* The service is available at http(s)://<Public IP of the Cluster>:<80||42>/
+* The service is available at http(s)://<Public IP of the Cluster>:<80||443>/
 * Traffic is load balanced between the Pods of the deployment
